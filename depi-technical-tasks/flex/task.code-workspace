@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../task"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../New folder (5)"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "flex"
+	}
+}

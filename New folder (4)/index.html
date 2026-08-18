@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النموذج النهائي الكامل (مع المميزات)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Basic page styles */
+        body { font-family: 'Cairo', sans-serif; background-color: #f8f9fa; color: #333; margin: 0; padding: 0; }
+        .page-section { padding: 50px 20px; text-align: center; border-bottom: 1px solid #e9ecef; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { font-size: 2.5em; color: #212529; }
+        h2 { font-size: 2em; color: #343a40; }
+        p { font-size: 1.1em; color: #495057; line-height: 1.6; }
+        .cta-button { display: inline-block; background-color: #007bff; color: #ffffff; padding: 15px 30px; font-size: 1.2em; font-weight: bold; text-decoration: none; border-radius: 5px; transition: background-color 0.3s; margin-top: 20px; }
+        .cta-button:hover { background-color: #0056b3; }
+        .decline-link { display: block; margin-top: 15px; color: #6c757d; }
+
+        /* --- SIMPLE FEATURES LIST (BULLETED LIST) --- */
+        .features-list {
+            list-style: none; /* Removes default bullets */
+            padding: 0;
+            text-align: right;
+            display: inline-block; /* To center the block */
+            margin-top: 25px;
+        }
+        .features-list li {
+            font-size: 1.2em;
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        .features-list li::before {
+            content: '✔'; /* The checkmark icon */
+            color: #28a745; /* Green color */
+            font-size: 1.3em;
+            margin-left: 10px; /* Space between icon and text */
+        }
+
+        /* Simple Reviews Section Styles */
+        .simple-review { display: flex; direction: rtl; align-items: center; background-color: #ffffff; padding: 25px; margin: 20px auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.07); max-width: 700px; }
+        .review-text-content { flex-grow: 1; padding-right: 20px; text-align: right; }
+        .review-quote { font-size: 1.2em; font-style: italic; margin: 0 0 10px 0; }
+        .review-stars { color: #ffc107; font-size: 1.1em; }
+        .review-author-content { flex-shrink: 0; text-align: center; }
+        .review-image { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 8px; }
+        .review-author-name { font-weight: bold; color: #343a40; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Sales Page Section -->
+    <div id="sales-page" class="page-section" style="background-color: #ffffff;">
+        <div class="container">
+            <h1>احجز استشارتك الآن مع د.مروان عمر</h1>
+            <p>احصل على خطة متكاملة ومتابعة احترافية لتحقيق أهدافك الصحية بأسرع وقت.</p>
+            
+            <ul class="features-list">
+                <li>استشارة شخصية لمدة 30 دقيقة على Zoom</li>
+                <li>خطة نظام غذائي مخصصة بالكامل لمدة 7 أيام</li>
+                <li>دعم ومتابعة للإجابة على استفساراتك</li>
+            </ul>
+
+            <button class="cta-button">احجز الآن مقابل 7$</button>
+        </div>
+    </div>
+
+    <!-- 2. Reviews Section -->
+    <div class="reviews-section page-section">
+        <div class="container">
+            <h2>شاهد ماذا يقول عملاؤنا</h2>
+            <!-- Review 1 -->
+            <div class="simple-review">
+                <div class="review-author-content"><img src="https://via.placeholder.com/150/f7d6e0" alt="صورة العميل" class="review-image"><div class="review-author-name">Flawla</div></div>
+                <div class="review-text-content"><p class="review-quote">"نزلت وزني من 68 لـ 61 كيلو وظبطت مقاومة الأنسولين في شهر ونص بس!"</p><div class="review-stars">★★★★★</div></div>
+            </div>
+            <!-- Review 2 -->
+            <div class="simple-review">
+                <div class="review-author-content"><img src="https://via.placeholder.com/150/c8e6c9" alt="صورة العميل" class="review-image"><div class="review-author-name">زهرة الندى</div></div>
+                <div class="review-text-content"><p class="review-quote">"دكتور مروان أشطر دكتور وإنسان محترم جدًا وعنده ضمير."</p><div class="review-stars">★★★★★</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Upsell Section -->
+    <div id="upsell" class="page-section" style="background-color: #e9f5db;">
+        <div class="container">
+            <h2>عرض حصري: طور خطتك الآن!</h2>
+            <p>لأفضل النتائج، دعنا نتابعك يوميًا لضمان التزامك وتحقيق أهدافك بشكل أسرع.</p>
+            
+            <ul class="features-list">
+                <li>تقييم يومي لكل وجباتك عبر واتساب</li>
+                <li>تعديلات فورية على الخطة حسب الحاجة</li>
+                <li>دعم تحفيزي يومي لضمان عدم الاستسلام</li>
+            </ul>
+
+            <button class="cta-button" style="background-color: #28a745;">نعم، أريد الترقية الآن مقابل 20$</button>
+            <a href="#downsell" class="decline-link">لا شكرًا، لا أرغب في هذه الترقية</a>
+        </div>
+    </div>
+
+    <!-- 4. Downsell Section -->
+    <div id="downsell" class="page-section" style="background-color: #fff3cd;">
+        <div class="container">
+            <h2>عرض بديل: متابعة مركزة بتكلفة أقل!</h2>
+            <p>احصل على الدعم الذي تحتاجه لتبقى على المسار الصحيح.</p>
+
+            <ul class="features-list">
+                <li>مراجعتان أسبوعيتان للتقدم والأداء</li>
+                <li>توجيهات وتعديلات مخصصة لكل وجبة</li>
+            </ul>
+
+            <button class="cta-button" style="background-color: #ffc107; color: #212529;">نعم، أضف هذا العرض مقابل 11$</button>
+            <a href="#thank-you" class="decline-link">لا شكرًا، أكمل طلبي الحالي فقط</a>
+        </div>
+    </div>
+
+    <!-- 5. Thank You Section -->
+    <div id="thank-you" class="page-section" style="background-color: #d1ecf1;">
+        <div class="container">
+            <h1 style="font-size: 4em; margin-bottom: 0;">🎉</h1>
+            <h2>شكرًا لك! طلبك مؤكد</h2>
+            <p>لقد أرسلنا جميع التفاصيل إلى بريدك الإلكتروني.</p>
+        </div>
+    </div>
+
+</body>
+</html>

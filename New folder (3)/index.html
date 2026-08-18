@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Marwan - Funnel Prototype</title>
+    <style>
+        /* --- General Styling --- */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            transition: background-color 0.5s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+        }
+
+        /* --- Section Control --- */
+        section {
+            display: block; /* Initially show the first page */
+        }
+        section.hidden {
+            display: none; /* Hide other pages */
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            color: #1a2538;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+
+        p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        /* --- Header Section --- */
+        .header {
+            text-align: center;
+            padding: 20px;
+            background-color: #1a2538;
+            color: #fff;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .header h1 {
+            color: #fff;
+            font-size: 2.8em;
+            margin: 0;
+        }
+
+        /* --- Offer & CTA Section --- */
+        .offer-box {
+            border: 2px dashed #007bff;
+            padding: 25px;
+            margin-top: 20px;
+            background-color: #f8f9fa;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        .price {
+            font-size: 3em;
+            font-weight: bold;
+            color: #28a745;
+            margin: 10px 0;
+        }
+
+        .offer-details ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .offer-details li {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .offer-details li::before {
+            content: '✔';
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .cta-button, .choice-button {
+            display: inline-block;
+            background-color: #28a745;
+            color: #fff;
+            padding: 15px 30px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .cta-button:hover, .choice-button:hover {
+            opacity: 0.9;
+        }
+
+        /* --- Specific Section Styling --- */
+        .video-placeholder {
+            width: 100%;
+            height: 400px;
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .video-placeholder p {
+            font-size: 1.5em;
+            color: #6c757d;
+        }
+
+        .reviews-section .review {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+
+        .review p { font-style: italic; }
+        .review .author { font-weight: bold; text-align: right; margin-top: 10px; color: #007bff; }
+
+        /* --- Order Bump --- */
+        .order-bump {
+            background-color: #fffbeb;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+        }
+        .order-bump h3 { margin-top: 0; color: #856404; }
+        .order-bump input[type="checkbox"] { margin-right: 10px; width: 20px; height: 20px; transform: translateY(3px); }
+
+        /* --- Downsell / Upsell Page specific --- */
+        .decision-buttons { text-align: center; margin-top: 40px; }
+        .choice-button.yes { background-color: #28a745; }
+        .no-thanks-link { display: block; text-align: center; margin-top: 20px; color: #6c757d; text-decoration: underline; font-size: 1.1em; cursor: pointer;}
+
+        /* --- Thank You Page --- */
+        .thank-you-page .container { text-align: center; }
+        .thank-you-page h1 { color: #28a745; }
+
+    </style>
+</head>
+<body>
+
+    <!-- ========================
+         PAGE 1: SALES PAGE
+         ======================== -->
+    <section id="salesPage">
+        <div class="header">
+            <h1>Start Your Health Journey with Dr. Marwan</h1>
+        </div>
+        <div class="container">
+            <div class="video-placeholder"><p>[Introductory Video from Dr. Marwan Here]</p></div>
+            <p>Are you ready to transform your body and health? Dr. Marwan offers a personalized, science-backed approach to help you achieve your weight loss goals. This isn't just another diet; it's a new lifestyle.</p>
+            <div class="offer-box">
+                <h2>Your 1-Week Transformation Starter Pack</h2>
+                <div class="price">$7</div>
+                <div class="offer-details">
+                    <ul>
+                        <li>20-Minute One-on-One Zoom Consultation</li>
+                        <li>Personalized 7-Day Meal Plan</li>
+                        <li>Weekly Goal Setting & Strategy</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="order-bump">
+                <h3><strong>YES! Upgrade my order!</strong> (One-Time Offer: +$3)</h3>
+                <p><input type="checkbox" id="orderbump"><label for="orderbump"> Add the <strong>Exclusive PDF Guide</strong> with simple, tried-and-tested recipes for accelerated weight loss. Make healthy eating delicious and easy!</label></p>
+            </div>
+            <div style="text-align: center;">
+                <button onclick="showPage('upsellPage')" class="cta-button">Get Instant Access Now!</button>
+            </div>
+            <h2>Why Choose Dr. Marwan?</h2>
+            <p>With years of experience and a track record of incredible client transformations, Dr. Marwan provides more than a meal plan. He provides a partnership. He listens, adapts, and ensures you have the tools and support to succeed.</p>
+            <h2>What Our Clients Say</h2>
+            <div class="reviews-section">
+                <div class="review">
+                    <p>"Working with Dr. Marwan was a game-changer. I lost weight I never thought I could and feel better than ever. Highly recommended!"</p>
+                    <div class="author">- Sarah K.</div>
+                </div>
+                <div class="review">
+                    <p>"Finally, a plan that fits my life. The personal consultation made all the difference. I'm down 15 pounds in my first month!"</p>
+                    <div class="author">- Ahmed M.</div>
+                </div>
+                <p style="text-align: center; font-weight: bold; margin-top:20px;">[Placeholder for Before/After Images and more reviews]</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+         PAGE 2: UPSELL PAGE
+         ======================== -->
+    <section id="upsellPage" class="hidden">
+        <div class="container">
+            <h1 style="color: #dc3545;">WAIT! Your Order Is Not Yet Complete...</h1>
+            <h2>Maximize Your Results with Daily Personal Accountability!</h2>
+            <p>For a limited time, you can upgrade to our <strong>Full-Month Premium Coaching</strong> program. Get unparalleled access to Dr. Marwan and ensure you stay on track every single day.</p>
+            <div class="offer-box" style="border-color: #28a745;">
+                <h2>Premium Monthly Coaching</h2>
+                <div class="price">$20</div>
+                <div class="offer-details">
+                    <ul>
+                        <li><strong>Daily</strong> Follow-up on Every Meal (for one month)</li>
+                        <li>Direct &amp; Priority WhatsApp Support</li>
+                        <li>Detailed Daily Nutritional Adjustments</li>
+                        <li>Guaranteed Faster, Better Results</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="decision-buttons">
+                <button onclick="showPage('thankYouPage')" class="choice-button yes">Yes! Upgrade Me to Premium Coaching!</button>
+                <a onclick="showPage('downsellPage')" class="no-thanks-link">No, thanks. I don't want to accelerate my results.</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+         PAGE 3: DOWNSELL PAGE
+         ======================== -->
+    <section id="downsellPage" class="hidden">
+        <div class="container">
+            <h2>Okay, I Understand. Maybe Daily Coaching Is Too Much...</h2>
+            <p>How about a more flexible option? Stay consistent with bi-weekly check-ins to keep the momentum going without the daily commitment.</p>
+            <div class="offer-box" style="border-color: #ffc107;">
+                 <h2>Bi-Weekly Accountability Check-in</h2>
+                 <div class="price">$11</div>
+                 <div class="offer-details">
+                     <ul>
+                         <li>Two Weeks of Follow-up</li>
+                         <li>Review & Guidance Twice Per Week</li>
+                         <li>Perfect for a Busy Schedule</li>
+                     </ul>
+                 </div>
+             </div>
+             <div class="decision-buttons">
+                 <button onclick="showPage('thankYouPage')" class="choice-button yes" style="background-color: #007bff;">Yes, Add This to My Order!</button>
+                 <a onclick="showPage('thankYouPage')" class="no-thanks-link">No, thank you. Take me to my purchase.</a>
+             </div>
+        </div>
+    </section>
+
+    <!-- ========================
+         PAGE 4: THANK YOU PAGE
+         ======================== -->
+    <section id="thankYouPage" class="hidden">
+         <div class="container thank-you-page">
+            <h1>Thank You For Your Order!</h1>
+            <h2>Your health journey starts now.</h2>
+            <p>Your purchase is confirmed. Please check your email for a receipt and instructions on how to schedule your consultation with Dr. Marwan.</p>
+            <p>If you purchased any digital products, the download links will be in the same email.</p>
+            <p>We're excited to be part of your transformation!</p>
+        </div>
+    </section>
+
+
+    <script>
+        function showPage(pageId) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show the target section
+            const pageToShow = document.getElementById(pageId);
+            if (pageToShow) {
+                pageToShow.classList.remove('hidden');
+            }
+
+            // Scroll to top of the page for a smooth transition
+            window.scrollTo(0, 0);
+        }
+
+        // Initially, ensure only the sales page is visible
+        document.addEventListener('DOMContentLoaded', () => {
+             showPage('salesPage');
+        });
+    </script>
+</body>
+</html>

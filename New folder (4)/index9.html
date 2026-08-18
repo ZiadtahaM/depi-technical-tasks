@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استشارة غذائية مع د.مروان عمر - نظام غذائي مخصص</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+            direction: rtl;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(0,0,0,0.8);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .nav-buttons button {
+            background: #22c55e;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin: 2px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .nav-buttons button:hover {
+            background: #16a34a;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #4b5563;
+            margin-bottom: 30px;
+        }
+
+        .hero .highlight {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: 60px 0;
+            background: white;
+            text-align: center;
+        }
+
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Offer Section */
+        .offer-section {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .offer-box {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 3px solid #f59e0b;
+        }
+
+        .offer-title {
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .offer-list {
+            text-align: right;
+            margin: 30px 0;
+        }
+
+        .offer-list li {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            color: #374151;
+            list-style: none;
+            position: relative;
+            padding-right: 30px;
+        }
+
+        .offer-list li:before {
+            content: "✅";
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+
+        .price-section {
+            margin: 30px 0;
+        }
+
+        .old-price {
+            font-size: 1.5rem;
+            color: #ef4444;
+            text-decoration: line-through;
+            margin-bottom: 10px;
+        }
+
+        .new-price {
+            font-size: 3rem;
+            color: #22c55e;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(249, 115, 22, 0.4);
+        }
+
+        /* Order Bump */
+        .order-bump {
+            background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .order-bump h3 {
+            color: #92400e;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .order-bump p {
+            color: #78350f;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .order-bump-checkbox {
+            margin: 20px 0;
+        }
+
+        .order-bump-checkbox input {
+            margin-left: 10px;
+            transform: scale(1.5);
+        }
+
+        .order-bump-checkbox label {
+            font-size: 1.2rem;
+            color: #92400e;
+            font-weight: bold;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background: #f9fafb;
+            padding: 60px 0;
+        }
+
+        .reviews-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 50px;
+            font-weight: bold;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .review-stars {
+            color: #fbbf24;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            font-size: 1.1rem;
+            color: #4b5563;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: #1f2937;
+            font-size: 1.1rem;
+        }
+
+        /* Countdown Timer */
+        .countdown {
+            background: #dc2626;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .countdown-timer {
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+
+        /* Upsell/Downsell Styles */
+        .upsell-page {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            min-height: 100vh;
+        }
+
+        .downsell-page {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            min-height: 100vh;
+        }
+
+        .thank-you-page {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            min-height: 100vh;
+        }
+
+        .special-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 3px solid #f59e0b;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .special-badge {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: white;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: #22c55e;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .why-choose-section {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            padding: 60px 0;
+            border-radius: 20px;
+            margin: 40px auto;
+            text-align: center;
+            max-width: 1200px;
+        }
+
+        .why-choose-section h2 {
+            font-size: 2.5rem;
+            color: #0c4a6e;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .why-choose-list {
+            list-style: none;
+            padding: 0;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: right;
+        }
+
+        .why-choose-list li {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            font-size: 1.1rem;
+            color: #374151;
+            position: relative;
+            padding-right: 40px;
+        }
+
+        .why-choose-list li:before {
+            content: "💡";
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+        }
+
+        .why-choose-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .final-punchline {
+            font-size: 1.5rem;
+            color: #0c4a6e;
+            font-weight: bold;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .offer-title {
+                font-size: 2rem;
+            }
+            
+            .new-price {
+                font-size: 2.5rem;
+            }
+            
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1.3rem;
+            }
+            
+            .video-placeholder {
+                height: 300px;
+            }
+
+            .special-card {
+                padding: 30px 20px;
+            }
+
+            .why-choose-section h2 {
+                font-size: 2rem;
+            }
+
+            .why-choose-list li {
+                font-size: 1rem;
+                padding-right: 30px;
+            }
+
+            .why-choose-list li:before {
+                right: 5px;
+                font-size: 1.2rem;
+            }
+
+            .final-punchline {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation for prototype -->
+    <div class="nav-buttons">
+        <button onclick="showPage('sales')">الصفحة الرئيسية</button>
+        <button onclick="showPage('upsell')">العرض الإضافي</button>
+        <button onclick="showPage('downsell')">العرض المخفض</button>
+        <button onclick="showPage('thankyou')">شكراً</button>
+    </div>
+
+    <!-- SALES PAGE -->
+    <div id="sales" class="page active">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1>🌟 عرض حصري ولفترة محدودة 🌟</h1>
+                <p>استشارة غذائية شخصية مع د.مروان عمر - أخصائي التغذية المعتمد</p>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h2>🎯 هل تعبت من الأنظمة الغذائية التي لا تناسبك؟</h2>
+                <p class="subtitle">احصل على نظام غذائي مخصص 100% لجسمك وأهدافك مع متابعة شخصية</p>
+                <div class="highlight">✨ استشارة مباشرة 30 دقيقة + نظام غذائي مخصص + متابعة أسبوعية ✨</div>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+      
+
+        <!-- Problem/Solution Section -->
+        <section style="padding: 60px 0; background: #f9fafb;">
+            <div class="container">
+                <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <h2 style="font-size: 2.5rem; color: #1f2937; margin-bottom: 30px;">❌ هل تواجه هذه المشاكل؟</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 40px 0;">
+                        <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                            <h3 style="color: #dc2626; margin-bottom: 15px;">😔 جربت أنظمة كثيرة ولم تنجح</h3>
+                            <p>كل نظام غذائي جربته لم يناسب نمط حياتك أو تفضيلاتك الغذائية</p>
+                        </div>
+                        <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                            <h3 style="color: #dc2626; margin-bottom: 15px;">⚖️ وزنك يزيد وينقص باستمرار</h3>
+                            <p>تفقد الوزن ثم تستعيده مرة أخرى لأن النظام غير مستدام</p>
+                        </div>
+                        <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                            <h3 style="color: #dc2626; margin-bottom: 15px;">🤷‍♀️ لا تعرف ماذا تأكل</h3>
+                            <p>محتار في اختيار الأطعمة المناسبة لأهدافك وحالتك الصحية</p>
+                        </div>
+                    </div>
+                    
+                    <h2 style="font-size: 2.5rem; color: #22c55e; margin: 50px 0 30px;">✅ الحل موجود هنا!</h2>
+                    <p style="font-size: 1.3rem; color: #4b5563;">نظام غذائي مخصص 100% لك مع متابعة شخصية من د.مروان عمر</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Dr. Marwan Section -->
+        <section class="why-choose-section">
+            <div class="container">
+                <h2>🧠 ليه تختار د. مروان عمر بالذات؟</h2>
+                <ul class="why-choose-list">
+                    <li>حاصل على البورد الأمريكي في التغذية العلاجية</li>
+                    <li>عضو الجمعية الأمريكية للتغذية العلاجية</li>
+                    <li>خبرة أكثر من 7 سنوات في مجال التغذية العلاجية للأطفال والكبار</li>
+                    <li>هيكون معاك دعم كامل على مدار اليوم</li>
+                    <li>هيعلمك إزاي تكون دكتور تغذية لنفسك</li>
+                    <li>هيفهمك اللعبة ماشية إزاي</li>
+                    <li>مش هتحتاج دكتور تغذية تاني كل سنة زي اللي فاتت</li>
+                    <li>لأنه هيخليك دكتور نفسك</li>
+                    <li>عمرك ما هتزيد تاني، ولو زدت هتعرف ترجع في أسرع وقت من غير دكتور</li>
+                    <li>هيساعدك ويوجهك للعلاجات المناسبة لحالتك إنت</li>
+                    <li>هيوفرلك أي علاج ممكن يكون غالي في السوق بسعر أقل وجودة مضمونة</li>
+                </ul>
+                <p class="final-punchline">من الآخر: مش هتحتاج حاجة تانية بعد د. مروان عمر 💪</p>
+            </div>
+        </section>
+
+        <!-- Offer Section -->
+        <section class="offer-section">
+            <div class="container">
+                <div class="offer-box">
+                    <h2 class="offer-title">🎁 العرض الحصري</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 30px; color: #4b5563;">كل ما تحتاجه لتحقيق أهدافك في باقة واحدة</p>
+                    
+                    <ul class="offer-list">
+                        <li><strong>استشارة شخصية 30 دقيقة على Zoom</strong> - تحليل شامل لحالتك وأهدافك</li>
+                        <li><strong>نظام غذائي مخصص لمدة 7 أيام</strong> - مصمم خصيصاً لجسمك ونمط حياتك</li>
+                        <li><strong>متابعة يومية عبر واتساب</strong> - إجابة على جميع أسئلتك واستفساراتك</li>
+                        <li><strong>تقييم وتعديل النظام</strong> - حسب استجابة جسمك والنتائج</li>
+                        <li><strong>دليل الأطعمة البديلة</strong> - خيارات متنوعة تناسب ذوقك</li>
+                    </ul>
+
+                    <div class="price-section">
+                        <p style="font-size: 1.2rem; color: #4b5563; margin-bottom: 10px;">قيمة هذه الباقة الحقيقية</p>
+                        <div class="old-price">$50 دولار</div>
+                        <p style="font-size: 1.3rem; color: #dc2626; font-weight: bold; margin-bottom: 10px;">لكن اليوم فقط...</p>
+                        <div class="new-price">$7 فقط!</div>
+                        <p style="font-size: 1.1rem; color: #22c55e; font-weight: bold;">وفّر 86% من السعر الأصلي!</p>
+                    </div>
+
+                    <!-- Countdown Timer -->
+                    <div class="countdown">
+                        <div>⏰ العرض ينتهي خلال:</div>
+                        <div class="countdown-timer" id="countdown">00:29:56</div>
+                        <div style="font-size: 1rem;">لا تفوت هذه الفرصة الذهبية!</div>
+                    </div>
+
+                    <button class="cta-button" onclick="showPage('upsell')">🚀 احجز استشارتك الآن</button>
+
+                    <!-- Order Bump -->
+                    <div class="order-bump">
+                        <h3>🔥 عرض إضافي محدود!</h3>
+                        <p><strong>أضف كتاب "دليل التغذية الصحية الشامل"</strong> (قيمته $15) مقابل $3 فقط!</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">يحتوي على 50+ وصفة صحية ونصائح التغذية المتقدمة</p>
+                        <div class="order-bump-checkbox">
+                            <input type="checkbox" id="orderBump" name="orderBump">
+                            <label for="orderBump">نعم، أرغب في إضافة كتاب "دليل التغذية الصحية الشامل" (+3$)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section">
+            <div class="container">
+                <h2 class="reviews-title">⭐ شهادات عملائنا الحقيقية ⭐</h2>
+                <p style="text-align: center; font-size: 1.2rem; color: #4b5563; margin-bottom: 40px;">أكثر من 500 شخص حقق أهدافه مع د.مروان</p>
+                
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"والله دكتور مروان غيّر حياتي تماماً! نزلت 15 كيلو في شهرين بدون حرمان. النظام كان سهل جداً والمتابعة كانت يومية. ربنا يبارك فيك يا دكتور."</p>
+                        <div class="review-author">- فاطمة أحمد، القاهرة</div>
+                        <div style="font-size: 0.9rem; color: #6b7280; margin-top: 5px;">نزلت من 85 كيلو إلى 70 كيلو</div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"أول مرة ألاقي دكتور يفهمني ويعمل نظام يناسب شغلي وظروفي. كنت بشتغل نوبات وصعب آكل منتظم، لكن د.مروان عمل نظام مرن جداً. النتيجة فوق الخيال!"</p>
+                        <div class="review-author">- محمد علي، الإسكندرية</div>
+                        <div style="font-size: 0.9rem; color: #6b7280; margin-top: 5px;">خسر 20 كيلو في 3 شهور</div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"بعد الولادة كان وزني زاد كتير وكنت محبطة جداً. د.مروان ساعدني أرجع لوزني الطبيعي وأحسن كمان! والأهم إني تعلمت أكل صحي لكل العيلة."</p>
+                        <div class="review-author">- نورا حسن، الجيزة</div>
+                        <div style="font-size: 0.9rem; color: #6b7280; margin-top: 5px;">عادت لوزن ما قبل الحمل + 5 كيلو أقل</div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="review-text">"كنت عندي مشاكل في الهضم وحساسية من أكلات كتير. د.مروان عمل نظام يتجنب كل الأكل اللي بيضرني ومع ذلك كان لذيذ ومشبع. صحتي اتحسنت جداً!"</p>
+                        <div class="review-author">- أحمد رمضان، المنصورة</div>
+                        <div style="font-size: 0.9rem; color: #6b7280; margin-top: 5px;">تحسنت صحته العامة ونزل 12 كيلو</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctor Credentials -->
+        <section style="padding: 60px 0; background: white;">
+            <div class="container">
+                <div style="background: white; border-radius: 20px; padding: 40px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+                    <h3>👨‍⚕️ د.مروان عمر</h3>
+                    <p style="font-size: 1.2rem; color: #4b5563; margin-bottom: 20px;">أخصائي التغذية العلاجية المعتمد</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px;">
+                        <div>
+                            <h4 style="color: #22c55e; margin-bottom: 10px;">🎓 المؤهلات</h4>
+                            <p>ماجستير التغذية العلاجية<br>عضو الجمعية المصرية للتغذية<br>خبرة 8+ سنوات</p>
+                        </div>
+                        <div>
+                            <h4 style="color: #22c55e; margin-bottom: 10px;">📊 الإنجازات</h4>
+                            <p>ساعد 500+ شخص<br>معدل نجاح 95%<br>متخصص في الأنظمة المخصصة</p>
+                        </div>
+                        <div>
+                            <h4 style="color: #22c55e; margin-bottom: 10px;">🏆 التخصصات</h4>
+                            <p>إنقاص الوزن الصحي<br>علاج السمنة<br>التغذية الرياضية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="offer-section">
+            <div class="container">
+                <div class="offer-box">
+                    <h2 class="offer-title">⚡ آخر فرصة للحصول على هذا السعر</h2>
+                    <p style="font-size: 1.3rem; margin-bottom: 30px; color: #dc2626; font-weight: bold;">العرض سينتهي خلال دقائق معدودة!</p>
+                    
+                    <div class="price-section">
+                        <div class="new-price">$7 فقط</div>
+                        <p style="color: #22c55e; font-weight: bold; font-size: 1.1rem;">بدلاً من $50 - وفّر $43!</p>
+                    </div>
+
+                    <button class="cta-button" onclick="showPage('upsell')">🚀 احجز استشارتك الآن</button>
+                    
+                    <div style="margin-top: 30px; padding: 20px; background: #f0fdf4; border-radius: 10px; border: 2px solid #22c55e;">
+                        <h4 style="color: #166534; margin-bottom: 10px;">🛡️ ضمان استرداد الأموال 100%</h4>
+                        <p style="color: #166534; font-size: 1rem;">إذا لم تكن راضياً تماماً خلال 7 أيام، سنعيد لك أموالك كاملة بدون أسئلة!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- UPSELL PAGE -->
+    <div id="upsell" class="page">
+        <section class="upsell-page">
+            <div class="container">
+                <div class="special-card">
+                    <div class="special-badge">🔥 عرض خاص لمرة واحدة فقط</div>
+                    
+                    <h1 style="font-size: 2.8rem; color: #1f2937; margin-bottom: 20px; font-weight: bold;">انتظر! عرض حصري لك فقط</h1>
+                    <p style="font-size: 1.5rem; color: #4b5563; margin-bottom: 40px;">هل تريد ضمان وصولك لأهدافك 100%؟</p>
+
+                    <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-radius: 15px; padding: 30px; margin: 30px 0; text-align: right;">
+                        <h3 style="color: #166534; font-size: 1.8rem; margin-bottom: 20px; text-align: center;">🎯 المتابعة الشهرية الكاملة تشمل:</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="font-size: 1.3rem; margin: 15px 0; color: #374151; position: relative; padding-right: 40px;"><strong>تقييم يومي مفصل للأكل</strong> - مراجعة كل وجبة وتوجيهات فورية<span style="position: absolute; right: 0; top: 0; font-size: 1.5rem;">✅</span></li>
+                            <li style="font-size: 1.3rem; margin: 15px 0; color: #374151; position: relative; padding-right: 40px;"><strong>متابعة مباشرة عبر واتساب</strong> - رد خلال ساعات قليلة على أسئلتك<span style="position: absolute; right: 0; top: 0; font-size: 1.5rem;">✅</span></li>
+                            <li style="font-size: 1.3rem; margin: 15px 0; color: #374151; position: relative; padding-right: 40px;"><strong>تغذية مفصلة لكل يوم</strong> - خطة أسبوعية جديدة كل أسبوع<span style="position: absolute; right: 0; top: 0; font-size: 1.5rem;">✅</span></li>
+                            <li style="font-size: 1.3rem; margin: 15px 0; color: #374151; position: relative; padding-right: 40px;"><strong>استشارات إضافية عند الحاجة</strong> - مكالمات قصيرة لحل أي مشكلة<span style="position: absolute; right: 0; top: 0; font-size: 1.5rem;">✅</span></li>
+                            <li style="font-size: 1.3rem; margin: 15px 0; color: #374151; position: relative; padding-right: 40px;"><strong>خطة تمارين مخصصة</strong> - تمارين بسيطة تناسب مستواك ووقتك<span style="position: absolute; right: 0; top: 0; font-size: 1.5rem;">✅</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="countdown" style="background: #dc2626;">
+                        <div>⏰ هذا العرض متاح لمدة محدودة:</div>
+                        <div class="countdown-timer" id="upsell-countdown">14:59</div>
+                        <div style="font-size: 1rem;">بعدها سيكون السعر $50!</div>
+                    </div>
+
+                    <div class="price-section">
+                        <div style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: white; padding: 20px; border-radius: 15px; margin: 20px 0;">
+                            <div style="font-size: 1.2rem; opacity: 0.9;">متابعة شهرية كاملة مع ضمان النتائج</div>
+                            <div style="font-size: 3.5rem; font-weight: bold; margin: 10px 0;">$20</div>
+                            <div style="font-size: 1.2rem; opacity: 0.9;">قيمة استثنائية مقابل نتائج مضمونة 100%</div>
+                        </div>
+                    </div>
+
+                    <button class="cta-button" onclick="showPage('thankyou')">نعم، أريد المتابعة الشهرية</button>
+                    <a href="#" onclick="showPage('downsell')" style="display: block; margin-top: 30px; color: #6b7280; text-decoration: underline; font-size: 1.1rem;">لا، شكراً. لا أرغب في هذا العرض.</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- DOWNSELL PAGE -->
+    <div id="downsell" class="page">
+        <section class="downsell-page">
+            <div class="container">
+                <div class="special-card" style="border: 3px solid #f59e0b;">
+                    <div class="special-badge" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); animation: shake 1s infinite;">⚠️ العرض الأخير</div>
+                    
+                    <h1 style="font-size: 2.5rem; color: #1f2937; margin-bottom: 20px; font-weight: bold;">حسناً... عرض أخير خاص لك</h1>
+                    <p style="font-size: 1.4rem; color: #4b5563; margin-bottom: 40px;">متابعة أسبوعية مكثفة لضمان نجاحك</p>
+
+                    <div style="background: #fef2f2; border: 2px solid #fca5a5; border-radius: 10px; padding: 20px; margin: 30px 0; color: #991b1b; font-size: 1.1rem;">
+                        <strong>تنبيه مهم:</strong> هذا هو العرض الأخير والأقل سعراً. لن تحصل على فرصة أخرى بهذا السعر المميز أبداً!
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 15px; padding: 30px; margin: 30px 0; text-align: right;">
+                        <h3 style="color: #92400e; font-size: 1.8rem; margin-bottom: 20px; text-align: center;">📋 المتابعة الأسبوعية تشمل:</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="font-size: 1.2rem; margin: 15px 0; color: #374151; position: relative; padding-right: 40px;"><strong>مراجعة أسبوعية شاملة</strong> - تقييم النتائج وتعديل النظام<span style="position: absolute; right: 0; top: 0; font-size: 1.4rem;">✅</span></li>
+                            <li style="font-size: 1.2rem; margin: 15px 0; color: #374151; position: relative; padding-right: 40px;"><strong>توجيه مفصل لكل وجبة</strong> - خطة أسبوعية واضحة ومفصلة<span style="position: absolute; right: 0; top: 0; font-size: 1.4rem;">✅</span></li>
+                            <li style="font-size: 1.2rem; margin: 15px 0; color: #374151; position: relative; padding-right: 40px;"><strong>دعم عبر الرسائل</strong> - إجابة على استفساراتك خلال 24 ساعة<span style="position: absolute; right: 0; top: 0; font-size: 1.4rem;">✅</span></li>
+                            <li style="font-size: 1.2rem; margin: 15px 0; color: #374151; position: relative; padding-right: 40px;"><strong>تقييم النتائج الأسبوعي</strong> - متابعة التقدم وتحفيزك للاستمرار<span style="position: absolute; right: 0; top: 0; font-size: 1.4rem;">✅</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="price-section">
+                        <div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; padding: 20px; border-radius: 15px; margin: 20px 0;">
+                            <div style="font-size: 1.2rem; opacity: 0.9;">متابعة أسبوعية لمدة أسبوعين</div>
+                            <div style="font-size: 3rem; font-weight: bold; margin: 10px 0;">$11</div>
+                            <div style="font-size: 1.1rem; opacity: 0.9;">أقل سعر ممكن لضمان نجاحك</div>
+                        </div>
+                    </div>
+
+                    <button class="cta-button" style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);" onclick="showPage('thankyou')">نعم، أريد هذا العرض الأخير</button>
+                    <a href="#" onclick="showPage('thankyou')" style="display: block; margin-top: 30px; color: #6b7280; text-decoration: underline; font-size: 1.1rem;">لا، شكراً. لا أرغب في أي عروض إضافية.</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- THANK YOU PAGE -->
+    <div id="thankyou" class="page">
+        <section class="thank-you-page">
+            <div class="container">
+                <div class="special-card" style="border: 3px solid #22c55e;">
+                    <div class="success-icon">🎉</div>
+                    
+                    <h1 style="font-size: 3rem; color: #1f2937; margin-bottom: 20px; font-weight: bold;">مبروك! تم تأكيد طلبك</h1>
+                    <p style="font-size: 1.5rem; color: #4b5563; margin-bottom: 40px;">أهلاً بك في رحلة التغيير الحقيقي مع د.مروان عمر</p>
+
+                    <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-radius: 15px; padding: 30px; margin: 30px 0; text-align: right;">
+                        <h3 style="color: #166534; font-size: 1.8rem; margin-bottom: 20px; text-align: center;">📋 ملخص ما حصلت عليه:</h3>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #d1fae5;">
+                            <span>✅</span>
+                            <span>استشارة شخصية 30 دقيقة على Zoom</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #d1fae5;">
+                            <span>✅</span>
+                            <span>نظام غذائي مخصص لمدة 7 أيام</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #d1fae5;">
+                            <span>✅</span>
+                            <span>متابعة يومية عبر واتساب</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: none; font-weight: bold; font-size: 1.2rem; color: #166534;">
+                            <span>$7</span>
+                            <span>المبلغ المدفوع</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 15px; padding: 30px; margin: 30px 0; text-align: right;">
+                    <h3 style="color: #92400e; font-size: 1.8rem; margin-bottom: 20px; text-align: center;">🚀 الخطوات التالية:</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="font-size: 1.2rem; margin: 15px 0; color: #374151; position: relative; padding-right: 40px;"><strong>خلال 5 دقائق:</strong> ستصلك رسالة تأكيد على بريدك الإلكتروني<span style="position: absolute; right: 0; top: 0; font-size: 1.4rem;">📋</span></li>
+                        <li style="font-size: 1.2rem; margin: 15px 0; color: #374151; position: relative; padding-right: 40px;"><strong>خلال 24 ساعة:</strong> سيتواصل معك د.مروان لتحديد موعد الاستشارة<span style="position: absolute; right: 0; top: 0; font-size: 1.4rem;">📋</span></li>
+                        <li style="font-size: 1.2rem; margin: 15px 0; color: #374151; position: relative; padding-right: 40px;"><strong>بعد الاستشارة:</strong> ستحصل على النظام الغذائي المخصص فوراً<span style="position: absolute; right: 0; top: 0; font-size: 1.4rem;">📋</span></li>
+                        <li style="font-size: 1.2rem; margin: 15px 0; color: #374151; position: relative; padding-right: 40px;"><strong>من اليوم الأول:</strong> تبدأ المتابعة اليومية ورحلة التغيير<span style="position: absolute; right: 0; top: 0; font-size: 1.4rem;">📋</span></li>
+                    </ul>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); border-radius: 15px; padding: 30px; margin: 30px 0; text-align: center;">
+                    <h3 style="color: #0c4a6e; font-size: 1.8rem; margin-bottom: 20px;">📞 معلومات التواصل</h3>
+                    <div style="font-size: 1.2rem; color: #374151; margin: 10px 0;"><strong>د.مروان عمر</strong> - أخصائي التغذية المعتمد</div>
+                    <div style="font-size: 1.2rem; color: #374151; margin: 10px 0;">📧 البريد الإلكتروني: dr.marwan@nutrition.com</div>
+                    <div style="font-size: 1.2rem; color: #374151; margin: 10px 0;">📱 واتساب: +20 XXX XXX XXXX</div>
+                    <a href="#" class="cta-button" style="background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);">تواصل معنا عبر واتساب</a>
+                </div>
+
+                <div style="background: white; border-radius: 15px; padding: 30px; margin: 30px 0; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    <h3 style="color: #1f2937; font-size: 1.8rem; margin-bottom: 20px;">🌟 رسالة من د.مروان</h3>
+                    <div style="font-style: italic; color: #4b5563; font-size: 1.1rem; margin: 15px 0; line-height: 1.8;">
+                        "أهلاً بك في عائلتنا! أعدك أن رحلتك معنا ستكون مختلفة تماماً. سنعمل معاً خطوة بخطوة لتحقيق أهدافك بطريقة صحية ومستدامة. استعد للتغيير الحقيقي!"
+                    </div>
+                    <div style="font-weight: bold; color: #1f2937; font-size: 1.1rem; margin-top: 20px;">- د.مروان عمر</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Countdown Timer Logic
+        const salesCountdownElement = document.getElementById('countdown');
+        const upsellCountdownElement = document.getElementById('upsell-countdown');
+
+        function startCountdown(duration, displayElement) {
+            let timer = duration, minutes, seconds;
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                displayElement.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    timer = duration; // Reset or stop as needed
+                }
+            }, 1000);
+        }
+
+        // Start countdowns when the page loads
+        window.onload = function () {
+            const salesMinutes = 29 * 60 + 56; // 29 minutes and 56 seconds
+            startCountdown(salesMinutes, salesCountdownElement);
+
+            const upsellMinutes = 14 * 60 + 59; // 14 minutes and 59 seconds
+            startCountdown(upsellMinutes, upsellCountdownElement);
+        };
+    </script>
+</body>
+</html>
+

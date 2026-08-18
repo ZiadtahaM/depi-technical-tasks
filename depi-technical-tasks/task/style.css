@@ -1,0 +1,289 @@
+/* Universal Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Basic Body Styles */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Clearfix Utility */
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Header and Navigation */
+.header {
+    background-color: #333;
+    color: #fff;
+    padding: 10px 0;
+}
+
+.navbar {
+    max-width: 1200px; /* Limit content width */
+   
+     /* Center the navbar */
+    padding: 0 20px; /* Padding on sides */
+    height: 60px; 
+    line-height: 60px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+   text-align: left;
+    line-height: 60px; /* Vertically align with nav height */
+    float:left;
+}
+
+.nav-links {
+    list-style: none; /* Remove bullet points */
+    float: right; /* Float nav links to the right */
+    margin: 0; /* Reset default ul margin */
+    padding: 0; /* Reset default ul padding */
+}
+
+.nav-links li {
+    display: inline-block; /* Make list items display inline-block */
+    margin-left: 20px; /* Space between links */
+    line-height: 60px; /* Vertically align with nav height */
+}
+
+.nav-links li a {
+    text-decoration: none; /* Remove underline from links */
+    color: rgb(124, 124, 124); /* Your specified color */
+    padding: 5px 0; /* Add some vertical padding */
+    transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: #fff;
+}
+
+/* Hero Section */
+.hero-section {
+    background-image: url("https://wallpaperaccess.com/full/14243783.jpg" );
+    background-color: #000000;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 600px; /* Adjust height as needed */
+    padding: 50px 20px; /* Add padding to create space inside */
+    text-align: center; /* Center content horizontally within the section */
+}
+
+.hero-content {
+    color: #fff;
+    max-width: 500px; /* Limit width of text block */
+    display: inline-block; /* Make it inline-block to sit next to the form */
+    vertical-align: middle; /* Vertically align with the form */
+    margin-right: 50px; /* Space between content and form */
+    text-align: left; /* Re-align text within this block to the left */
+}
+
+.hero-title {
+    font-size: 4em;
+    margin-bottom: 10px;
+}
+
+.hero-subtitle {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+.btn-download {
+       background-color: transparent;
+    color: #fff;
+    padding: 15px 30px;
+    border: solid;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.btn-download:hover {
+    background-color: #e65c00;
+}
+
+.hero-form-container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 350px;
+    display: inline-block; /* Make it inline-block to sit next to the content */
+    vertical-align: middle; /* Vertically align with the content */
+    text-align: center; /* Center text/inputs within the form container */
+}
+
+.form-title {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.free-text {
+    color: #ff6600;
+}
+
+.hero-form input {
+    width: calc(100% - 20px); /* Full width minus padding */
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.btn-submit {
+    background-color: #ff6600;
+    color: #fff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: #e65c00;
+}
+
+/* General Utility Classes */
+.text-center {
+    text-align: center;
+}
+.displayilineblock{display: inline-block;}
+.textaligne{text-align: center;}
+.floatleft{float:left;}
+.tabs{position:relative;
+  list-style: none;
+  width: 100%; }
+  .tabs li {
+  display: inline-block;
+}.tabs input[type="radio"] {
+  display: none;
+}.tabs label {
+  display: block;
+  cursor: pointer;
+  padding: 10px 15px;
+  border: 2px solid black;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+.tabs .tab-panel {  
+  display: none;
+  overflow: hidden;
+  width: 100%;  
+  position: absolute;
+  left: 0;
+  border-top: 2px solid black;
+}
+    .social-media-section {
+            background-color: #f7f7f7; /* Light grey background */
+            padding: 40px 0; /* Vertical spacing */
+            text-align: center; /* This centers the <ul> block */
+        }
+
+        .social-icons-list {
+            list-style: none; /* Removes the default bullet points */
+            margin: 0;
+            padding: 0;
+        }
+
+        .social-icons-list li {
+            /* This is the core of the layout */
+            display: inline-block;  /* Aligns items horizontally */
+            vertical-align: middle; /* FIX: Ensures perfect vertical alignment */
+            margin: 0 15px;         /* Creates space between the icons */
+        }
+
+        .social-icons-list li a {
+            /* Style the link that wraps the icon */
+            display: block; /* Makes the entire area clickable */
+            font-size: 28px; /* Controls the size of the icon */
+            color: #555; /* A neutral dark grey for the icon color */
+            text-decoration: none; /* Removes the underline from the link */
+            transition: transform 0.2s ease-in-out, color 0.2s ease-in-out; /* Smooth hover effect */
+        }
+
+.socilasection{background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 350px;
+/* Make it inline-block to sit next to the content */
+    vertical-align: top; /* Vertically align with the content */
+    text-align: center;}
+    li a {
+  display: block;
+  width: 60px;
+}
+/* Parent container to hold the two columns */
+.social-container {
+    padding: 50px 0;
+    background-color: #f9f9f9;
+    text-align: center; /* A trick to center the inline-block children */
+}
+
+/* Base styles for both columns */
+.social-text-box,
+.social-icons-box {
+    display: inline-block;
+    width: 45%; 
+    margin: 0 10px; 
+    text-align: left; 
+
+
+    vertical-align: top;
+}
+
+.social-text-box h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+
+.social-icons-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.social-icons-list li {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+.social-icons-list li a {
+    font-size: 24px;
+    color: #555;
+    transition: color 0.3s;
+}
+
+.social-icons-list li a:hover {
+    color: #ff6600;
+}
+
+
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}

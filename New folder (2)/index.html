@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My CV</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; color: #333; }
+    h1, h2 { margin-bottom: 6px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 18px; border-bottom: 1px solid #aaa; padding-bottom: 4px; }
+    .contact, .section { margin-bottom: 20px; }
+    .contact div { margin-bottom: 2px; }
+    .skills span { display: inline-block; background: #f0f0f0; margin: 2px 4px 2px 0; padding: 4px 8px; border-radius: 4px; }
+    .job, .project { margin-bottom: 12px; }
+    .job-title { font-weight: bold; }
+    .job-date { float: right; color: #666; }
+    .clearfix::after { content: ""; display: block; clear: both; }
+    pre { display: none; }
+  </style>
+</head>
+<body>
+  <!-- Paste your raw CV data between the markers below: -->
+  <pre id="raw">
+Ziad Taha Frontend Developer
+Email: ziad.taha3456@gmail.com Phone:
++201028785511 LinkedIn:
+linkedin.com/in/ziad-taha-271216285
+GitHub: github.com/ZiadtahaM Location:
+Alexandria, Egypt
+PROFESSIONAL SUMMARY
+Frontend Developer with 1+ years of
+experience building responsive web
+applications using Angular, JavaScript, and
+modern CSS frameworks. Currently
+pursuing Bachelor of Computer Science with
+strong foundation in data structures and
+algorithms. Proven expertise in user
+interface development, API integration, and
+cross-browser compatibility.
+TECHNICAL SKILLS
+Programming Languages: JavaScript,
+TypeScript, HTML5, CSS3, Python, C++
+Frontend Technologies: Angular, Bootstrap,
+Tailwind CSS, Material UI, SASS, jQuery
+2
+Backend & APIs: NodeJS, NestJS, RESTful
+APIs, Supabase Development Tools: Git,
+GitHub, NPM, Figma, Responsive Design,
+Unit Testing
+WORK EXPERIENCE
+Software Engineering Trainee ALX Africa,
+09/2022 - 08/2023
+ Engineered command-line interpreter in
+C++ demonstrating system programming
+expertise
+ Mastered JavaScript, Python, and C with
+emphasis on data structures and
+algorithms
+ Implemented Git version control
+strategies for collaborative development
+ Developed web applications using
+HTML5, CSS3, and RESTful API
+integration
+Python and Data Analysis Program
+Participant IEEE, 01/2024 - 03/2024
+3
+ Developed Python proficiency for data
+manipulation using Pandas, NumPy, and
+Matplotlib
+ Executed data analysis projects including
+cleaning, transformation, and
+visualization
+ Created data-driven insights for web
+application development
+STEM Program Intern 07/2023 - 08/2023
+ Frontend Track: Developed responsive
+user interfaces using HTML5, CSS3, and
+JavaScript
+ Unit Testing Track: Implemented robust
+unit tests improving code quality and
+stability
+ Collaborated with cross-functional teams
+in agile development environment
+PROJECTS
+E-commerce Platform | Angular, JavaScript,
+HTML5, CSS3
+4
+ Developed frontend e-commerce
+solution with user authentication and
+product management
+ Created responsive design with cross-
+browser compatibility and RESTful API
+integration
+Food Delivery Website | JavaScript, HTML5,
+CSS3
+ Built dynamic platform with real-time
+order tracking and intuitive user
+interface
+ Implemented responsive design for
+mobile and desktop compatibility
+Weather Application | HTML5, CSS3,
+JavaScript, API Integration
+ Created responsive weather app with
+real-time forecast data via third-party
+API
+ Optimized user interface for
+performance and user experience
+5
+Angular Portfolio Website | Angular, HTML5,
+CSS3, TypeScript
+ Designed personal portfolio showcasing
+Angular proficiency and interactive
+components
+ Demonstrated modern UI/UX practices
+and responsive design principles
+EDUCATION
+Bachelor of Science in Computer Science
+Alexandria University, Expected Graduation:
+2026
+Bachelor of Commerce, Accounting
+University of Mansoura, 06/2019
+CERTIFICATIONS
+Frontend Angular Development - Route
+Academy Backend NestJS Development -
+Route Academy
+  </pre>
+
+  <script>
+    // Simple parser to split sections and render them
+    const raw = document.getElementById('raw').textContent.trim();
+    const lines = raw.split('\n').filter(l => l.trim());
+    const container = document.createElement('div');
+
+    let mode = 'header';
+    let section = null;
+
+    const newSection = (title) => {
+      const sec = document.createElement('div');
+      sec.classList.add('section');
+      const h2 = document.createElement('h2');
+      h2.textContent = title;
+      sec.appendChild(h2);
+      container.appendChild(sec);
+      return sec;
+    };
+
+    lines.forEach(line => {
+      if (mode === 'header') {
+        const [name, role] = line.split(/ Frontend Developer|,/);
+        const h1 = document.createElement('h1');
+        h1.textContent = line;
+        container.appendChild(h1);
+
+        const contact = document.createElement('div');
+        contact.classList.add('contact');
+        container.appendChild(contact);
+        mode = 'contact';
+      }
+      else if (mode === 'contact') {
+        if (line.match(/^[A-Z ]+$/)) {
+          mode = 'section';
+        } else {
+          const div = document.querySelector('.contact').appendChild(document.createElement('div'));
+          div.textContent = line.replace(/^Email:/, '✉️ ').replace(/^Phone:/, '📞 ').replace(/^LinkedIn:/, '🔗 ').replace(/^GitHub:/, '🐙 ').replace(/^Location:/, '📍 ');
+          return;
+        }
+      }
+      if (mode === 'section') {
+        if (line === 'PROFESSIONAL SUMMARY' || line === 'TECHNICAL SKILLS' || line === 'WORK EXPERIENCE' || line === 'PROJECTS' || line === 'EDUCATION' || line === 'CERTIFICATIONS') {
+          section = newSection(line.replace(/_/g, ' '));
+        } else if (section) {
+          if (section.id === 'TECHNICAL SKILLS') {
+            const skills = line.split(/[:,]/)[1].split(',').map(s => s.trim());
+            const skillsDiv = document.createElement('div');
+            skillsDiv.classList.add('skills');
+            skills.forEach(s => {
+              const span = document.createElement('span');
+              span.textContent = s;
+              skillsDiv.appendChild(span);
+            });
+            section.appendChild(skillsDiv);
+          } else if (section.querySelector('h2').textContent === 'WORK EXPERIENCE' || section.querySelector('h2').textContent === 'PROJECTS') {
+            if (line.includes('|')) {
+              const div = document.createElement('div');
+              div.classList.add( section.querySelector('h2').textContent === 'WORK EXPERIENCE' ? 'job' : 'project', 'clearfix' );
+              const [titleDate, details] = line.split(/\n/);
+              const [title, date] = titleDate.split('|').map(t => t.trim());
+              const titleSpan = document.createElement('div');
+              titleSpan.classList.add('job-title');
+              titleSpan.textContent = title;
+              const dateSpan = document.createElement('div');
+              dateSpan.classList.add('job-date');
+              dateSpan.textContent = date;
+              div.appendChild(titleSpan);
+              div.appendChild(dateSpan);
+              const ul = document.createElement('ul');
+              details.split('•').filter(d => d.trim()).forEach(d => {
+                const li = document.createElement('li');
+                li.textContent = d.trim();
+                ul.appendChild(li);
+              });
+              div.appendChild(ul);
+              section.appendChild(div);
+            }
+          } else {
+            const p = document.createElement('p');
+            p.textContent = line;
+            section.appendChild(p);
+          }
+        }
+      }
+    });
+
+    document.body.appendChild(container);
+  </script>
+</body>
+</html>

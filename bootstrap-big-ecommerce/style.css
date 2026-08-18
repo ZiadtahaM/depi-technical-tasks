@@ -1,0 +1,440 @@
+
+
+.top-bar {
+    background-color: #007bff;
+    filter: brightness(0.8);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    font-size: 14px;
+    transition: background-color 0.4s ease, filter 0.4s ease;
+}
+
+.top-bar .social-links a,
+.top-bar .contact-info span {
+    margin-right: 15px;
+    color: white;
+    text-decoration: none;
+}
+.carousel-item  img{
+    height: 90vh;
+}
+ .site-header { background: #f8f9fa; padding: 1rem 0; }
+    .social-links a { color: #495057; margin-right: 1rem; }
+    .contact-info { color: #6c757d; }
+    .main-sec{
+        max-width: 2000px;
+        margin:auto
+    }
+    .hhh{
+        
+        object-fit: cover;
+        display: block;
+    }
+    .hhh img{
+        width: 100%;
+         height: 45vh;
+        object-fit: cover;
+        display: block;
+    }
+/* Styles for the product carousel */
+#carouselExampleSlidesOnly2 {
+  margin: 2rem 0;
+}
+
+#carouselExampleSlidesOnly2 .card {
+  border: none;
+  transition: transform 0.3s;
+}
+
+#carouselExampleSlidesOnly2 .card:hover {
+  transform: translateY(-5px);
+}
+
+#carouselExampleSlidesOnly2 .card-img-top {
+  object-fit: cover;
+  height: 250px; /* Set a fixed height for all images */
+}
+
+/* For smaller screens, adjust the image height */
+@media (max-width: 768px) {
+  #carouselExampleSlidesOnly2 .card-img-top {
+    height: 200px;
+  }
+}
+  .border2{border: 1px solid black;
+}
+
+#carouselExampleSlidesOnly3 {
+  margin: 2rem 0;
+}
+
+#carouselExampleSlidesOnly3 .card {
+  border: none;
+  transition: transform 0.3s;
+}
+
+#carouselExampleSlidesOnly3 .card:hover {
+  transform: translateY(-5px);
+}
+
+#carouselExampleSlidesOnly3 .card-img-topp {
+  object-fit: cover;
+  height: 150px; 
+  object-position: center;
+}
+
+/* For smaller screens, adjust the image height */
+@media (max-width: 768px) {
+  #carouselExampleSlidesOnly3 .card-img-topp {
+    height: 200px;
+  }
+}
+
+.btn-carousel {
+  width: 48px;
+  height: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.2); /* subtle semi-transparent black */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.btn-carousel:hover{
+  background: rgba(0,0,0,0.4);
+}
+.btn-carousel i{
+  width: 24px;
+  height: 24px;
+}
+
+.hhhhh{
+  max-height: 100px;
+  object-fit: cover;
+  object-position: center;
+  align-items: center;
+}
+
+
+.roundedimgs {
+  width: 90px;
+  height: 90px;
+  background-color: #ffe0e0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.roundedimgs img {
+ width: 90%;                 /* fill the whole circle */
+  height: 90%;                /* fill the whole circle */
+  object-fit: cover;           /* crop image if necessary */
+  border-radius: 50%;            /* NO border-radius needed, parent handles masking */
+  display: block;
+    
+}
+/* Card clean look */
+
+.card-title {
+  font-size: 1.1rem;
+  margin-top: 8px;
+  font-weight: bold;
+}
+.card-text {
+  font-size: 0.9rem;
+}
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+/* Image zoom on hover */
+.card:hover .card-img {
+  transform: scale(1.10);
+  transition: transform 0.3s;
+  rotate: 3deg;
+
+}
+.modern-footer {
+background-color: #000000;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.modern-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(108, 92, 231, 0.1) 0%, rgba(0, 0, 0, 0) 100%);
+    z-index: 1;
+}
+
+.footer-content {
+    position: relative;
+    z-index: 2;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2d3436;
+    text-decoration: none;
+}
+.bgl{
+  background: linear-gradient(90deg, #6c5ce7, transparent);
+ max-width: 200rem;
+}
+.footer-title {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+}
+.text-style {
+  list-style: none;
+  display: flex;
+  gap: 1rem; /* space between items ignoring the | */
+  justify-content: center;
+  text-align: center;
+  padding: 0;
+  margin: 0;
+}
+
+.text-style li {
+  position: relative;
+  padding-right: 0.8rem; /* space before the | */
+}
+.card {
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.card-img-top {
+  object-fit: cover;
+  height: 180px;
+}
+.badge {
+  font-size: 0.8rem;
+  font-weight: normal;
+}
+.card-title {
+  color: #333;
+  font-weight: 600;
+}
+.card-text {
+  color: #666;
+  font-size: 0.9rem;
+}
+.btn-sm {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.75rem;
+}
+
+
+.text-style li:not(:last-child)::after {
+  content: "|";
+  position: absolute;
+  right: 0;
+  color: black; /* color of the separator */
+}
+
+.text-style li a {
+  color: #000000;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.footer-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #6c5ce7, transparent);
+}
+
+.contact-info {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-info li {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-info i {
+    color: #6c5ce7;
+    width: 20px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2d3436;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.social-icon:hover {
+    transform: translateY(-3px);
+    color: #6c5ce7;
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.2);
+}
+
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+    color: #ffffff;
+}
+
+.quick-links a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.quick-links a:hover {
+    color: #6c5ce7;
+    transform: translateX(5px);
+}
+
+.quick-links a::before {
+    content: '→';
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.quick-links a:hover::before {
+    opacity: 1;
+}
+
+.newsletter-input {
+    border: none;
+    padding: 0.8rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.btn-subscribe {
+    background: linear-gradient(45deg, #6c5ce7, #a363d9);
+    border: none;
+    box-shadow: 0 2px 10px rgba(108, 92, 231, 0.2);
+    padding: 0.8rem 2rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-subscribe:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+}
+
+.footer-bottom {
+    background: white;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #6c757d;
+}
+
+.footer-bottom a {
+    color: #6c5ce7;
+    text-decoration: none;
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .quick-links {
+        grid-template-columns: 1fr;
+    }
+}
+.card-img {
+  transition: transform 0.3s;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+/* Overlay */
+.over {
+  background-color: rgba(0,0,0,0.0); /* no overlay by default */
+  transition: background-color 0.3s;
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 2;
+}
+.over-hay {
+ background-color: rgba(0,0,0,0.0); /* no overlay by default */
+  transition: background-color 0.3s;
+  position: absolute;
+  z-index: 7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  height: 90px;
+  width: 90px;
+ opacity: 0;
+
+}
+.over-hay i {
+  color: white; /* Make the icon white so it's visible against dark background */
+  font-size: 1.5rem; /* Make the icon larger */
+}
+
+.roundedimgs:hover .over-hay {
+  background-color: rgba(0,0,0,0.5);
+  opacity: 1;
+}
+
+
+.flex-start{
+  flex-direction: column;
+  flex-basis: 25%;
+  justify-content: end;
+}
+.max-width{
+  max-width: 1000px;
+}

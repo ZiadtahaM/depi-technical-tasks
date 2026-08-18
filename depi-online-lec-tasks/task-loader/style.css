@@ -1,0 +1,11 @@
+ .fa-spinner {
+    animation: sssss 1s linear infinite   }
+  
+  @keyframes sssss {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(359deg);
+    }
+  }

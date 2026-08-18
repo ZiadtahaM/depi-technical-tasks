@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>Bootstrap 5 Layout Example</title>
+
+</head>
+<body>
+  <header class="site-header">
+    
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center py-2">
+        <div class="social-links">
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+        <div class="contact-info">
+          <span>267 Park Avenue New York, NY 90210</span>
+          <span class="ms-3">+1 (409) 987-5874</span>
+        </div>
+      </div>
+    </div>
+    
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img class="w-100" src="https://merto-be87.kxcdn.com/merto/wp-content/themes/merto/images/logo.png" alt="Logo" width="30" height="24">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Dropdown</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Action</a></li>
+                <li><a class="dropdown-item" href="#">Another action</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#">Something else here</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a></li>
+          </ul>
+          <form class="d-flex">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-outline-success" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+    
+    <div class="container py-2">
+      <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvas">
+        <i class="fas fa-bars me-1"></i> Shop by Category
+      </button>
+    </div>
+  </header>
+
+  <main class="container-fluid main-sec py-4">
+    
+    <div class="row">
+      <div class="col-md-9">
+        <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="2" aria-label="Slide 3"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.Oub6kbA1qJG-cjHC-7rSKwHaE7%3Fpid%3DApi&f=1&ipt=60072ae0cdd1498849eea70b084546a45ee34597493135b67cbbce2357bc9d76&ipo=images" class="d-block  w-100" alt="Slide 1">
+            </div>
+            <div class="carousel-item">
+              <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.ahW6YvI-o1jqJzgs1gratgHaEK%3Fr%3D0%26pid%3DApi&f=1&ipt=c156068acefd8ae106945bbb5e67c15d5cbb5b4ee0a8a9087827ad7c979715dc&ipo=images" class="d-block w-100" alt="Slide 2">
+            </div>
+            <div class="carousel-item">
+              <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.kYw6reCvvJFWHBW1QlFwtQHaCw%3Fr%3D0%26pid%3DApi&f=1&ipt=bbc81c1d1628161ceac1653edcc18006ddfbd86ddf711c3771aa7c58c8b3d587&ipo=images" class="d-block w-100" alt="Slide 3">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+      <div class="col-md-3 hhh">
+        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.w13hnkZVWU9m0dF8QD_WUAHaJd%3Fpid%3DApi&f=1&ipt=e8dd912d27e7106d8420f55c4c7dd3e602c9df0da059b52c7bf25bb4a8c166b4&ipo=images" class="w-100   mb-3" alt="Sidebar image 1">
+        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.w13hnkZVWU9m0dF8QD_WUAHaJd%3Fpid%3DApi&f=1&ipt=e8dd912d27e7106d8420f55c4c7dd3e602c9df0da059b52c7bf25bb4a8c166b4&ipo=images" class="w-100" alt="Sidebar image 2">
+      </div>
+    </div>
+
+ <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4 mt-4">
+  <div class="col">
+    <div class="card h-100">
+      <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?q=80&w=1964&auto=format&fit=crop" class="card-img-top" alt="Wireless Headphones" style="height: 200px; object-fit: cover;">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">Wireless Headphones</h5>
+        <h6 class="card-subtitle mb-2 text-muted">Premium Audio</h6>
+        <p class="card-text flex-grow-1">High-quality wireless headphones with noise cancellation and 30-hour battery life. Perfect for music lovers.</p>
+        <div class="mt-auto">
+          <h4 class="text-primary mb-2">$149.99</h4>
+          <a href="#" class="btn btn-primary w-100">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col">
+    <div class="card h-100">
+      <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?q=80&w=1964&auto=format&fit=crop" class="card-img-top" alt="Smart Watch" style="height: 200px; object-fit: cover;">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">Smart Watch</h5>
+        <h6 class="card-subtitle mb-2 text-muted">Fitness Tracker</h6>
+        <p class="card-text flex-grow-1">Advanced fitness tracking with heart rate monitor, GPS, and waterproof design. 7-day battery life.</p>
+        <div class="mt-auto">
+          <h4 class="text-primary mb-2">$299.99</h4>
+          <a href="#" class="btn btn-primary w-100">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col">
+    <div class="card h-100">
+      <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.gJpIPjTuaWu8oFuiDvGVBwHaHB%3Fpid%3DApi&f=1&ipt=a9f76db3d5ff5eeb93a1e7cb571f3809f0ec1bee50dbc2e9c0ef0556562e17b6&ipo=images" class="card-img-top" alt="Bluetooth Speaker" style="height: 200px; object-fit: cover;">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">Bluetooth Speaker</h5>
+        <p class="card-text flex-grow-1">Portable speaker with 360° sound, waterproof rating, and 12-hour playtime. Great for outdoor adventures.</p>
+        <div class="mt-auto">
+          <h4 class="text-primary mb-2">$79.99</h4>
+          <a href="#" class="btn btn-primary w-100">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col">
+    <div class="card h-100">
+      <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthf.bing.com%2Fth%2Fid%2FOIP.3lmy8g2U26AUkramSCxUhwHaHa%3Fcb%3Dthfc1%26pid%3DApi&f=1&ipt=6845b828ccf6c548f2c047471d0dc47c8b854f4b694dba32de3b77e5e49259ef&ipo=images" class="card-img-top" alt="Phone Case" style="height: 200px; object-fit: cover;">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">Phone Case</h5>
+        <p class="card-text flex-grow-1">Durable protection with wireless charging support. Drop-tested and scratch-resistant for daily use.</p>
+        <div class="mt-auto">
+          <h4 class="text-primary mb-2">$24.99</h4>
+          <a href="#" class="btn btn-primary w-100">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+   
+  </main>
+ <div class="container">
+  <div class="row text-start">
+    <div class="col  hover d-flex align-items-start border-end">
+      <i class="fa fa-truck me-3 fs-2 text-secondary"></i>
+      <div>
+        <span class="fw-bold">Fast, Free Shipping</span><br>
+        <span class="text-secondary">On order over $50</span>
+      </div>
+    </div>
+    <div class="col d-flex align-items-start border-end">
+      <i class="fa fa-clock-o me-3 fs-2 text-secondary"></i>
+      <div>
+        <span class="fw-bold">Next Day Delivery</span><br>
+        <span class="text-secondary">Free– spend over $99</span>
+      </div>
+    </div>
+    <div class="col d-flex align-items-start border-end">
+      <i class="fa fa-id-badge me-3 fs-2 text-secondary"></i>
+      <div>
+        <span class="fw-bold">Low Price Guarantee</span><br>
+        <span class="text-secondary">We offer competitive prices</span>
+      </div>
+    </div>
+    <div class="col d-flex align-items-start">
+      <i class="fa fa-thumbs-up me-3 fs-2 text-secondary"></i>
+      <div>
+        <span class="fw-bold">Quality Guarantee</span><br>
+        <span class="text-secondary">We Guarantee Our Products</span>
+      </div>
+    </div>
+  </div>
+</div>
+ <div id="carouselExampleSlidesOnly2" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+     <div class="container"><div class="row row-cols-5">  <div class="card item-card text-center ">
+  <div class="roundedimgs mx-auto mb-2">
+    <div class="over-hay"></div>
+    <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-18-300x300.jpg" alt="Headphones" >
+  </div>
+  <div class="card-body p-0">
+    <h5 class="card-title mb-0 fw-bold">Title 1</h5>
+   
+  </div>
+</div>
+     <div class="card item-card text-center ">
+  <div class="roundedimgs mx-auto mb-2">
+    <div class="over-hay"></div>
+    <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-18-300x300.jpg" alt="Headphones" >
+  </div>
+  <div class="card-body p-0">
+    <h5 class="card-title mb-0 fw-bold">Title 1</h5>
+   
+  </div>
+</div> 
+     <div class="card item-card text-center ">
+   
+  <div class="roundedimgs mx-auto mb-2">
+       <div class="over-hay"></div>
+    <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-18-300x300.jpg" alt="Headphones" >
+  </div>
+  <div class="card-body p-0">
+    <h5 class="card-title mb-0 fw-bold">Title 1</h5>
+   
+  </div>
+</div>
+    <div class="card item-card text-center  ">
+  <div class="roundedimgs mx-auto mb-2">
+    <div class="over-hay"></div>
+    <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-18-300x300.jpg" alt="Headphones" >
+  </div>
+  <div class="card-body p-0">
+    <h5 class="card-title mb-0 fw-bold">Title 1</h5>
+   
+  </div>
+</div>
+    <div class="card item-card text-center ">
+  <div class="roundedimgs mx-auto mb-2">
+    <div class="over-hay"></div>
+    <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-18-300x300.jpg" alt="Headphones" >
+  </div>
+  <div class="card-body p-0">
+    <h5 class="card-title mb-0 fw-bold">Title 1</h5>
+   
+  </div>
+</div>
+</div></div>
+
+      </div>
+    <div class="carousel-item ">
+     <div class="container"><div class="row row-cols-5">  <div class="card item-card text-center ">
+  <div class="roundedimgs mx-auto mb-2">
+    <div class="over-hay"></div>
+    <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-18-300x300.jpg" alt="Headphones" >
+  </div>
+  <div class="card-body p-0">
+    <h5 class="card-title mb-0 fw-bold">Title 1</h5>
+   
+  </div>
+</div>
+     <div class="card item-card text-center ">
+  <div class="roundedimgs mx-auto mb-2">
+    <div class="over-hay"></div>
+    <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-18-300x300.jpg" alt="Headphones" >
+  </div>
+  <div class="card-body p-0">
+    <h5 class="card-title mb-0 fw-bold">Title 1</h5>
+   
+  </div>
+</div>
+     <div class="card item-card text-center ">
+  <div class="roundedimgs mx-auto mb-2">
+    <div class="over-hay"><i class="fa-solid fa-arrow-right"></i> <h2>whwhwhwh</h2>  </div>
+    <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-18-300x300.jpg" alt="Headphones" >
+  </div>
+  <div class="card-body p-0">
+    <h5 class="card-title mb-0 fw-bold">Title 1</h5>
+   
+  </div>
+</div>
+    <div class="card item-card text-center  ">
+  <div class="roundedimgs mx-auto mb-2">
+    <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-18-300x300.jpg" alt="Headphones" >
+  </div>
+  <div class="card-body p-0">
+    <h5 class="card-title mb-0 fw-bold">Title 1</h5>
+   
+  </div>
+</div>
+    <div class="card item-card text-center ">
+  <div class="roundedimgs mx-auto mb-2">
+    <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-18-300x300.jpg" alt="Headphones" >
+  </div>
+  <div class="card-body p-0">
+    <h5 class="card-title mb-0 fw-bold">Title 1</h5>
+   
+  </div>
+</div>
+</div></div>
+
+      </div>
+ 
+    </div>
+    
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleSlidesOnly2" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleSlidesOnly2" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+</div>
+<div class="discount">
+  <p class="w-100 h5  border2 text-center ">
+
+Super discount for your first purchase
+<span class="fw-bold text-danger">COUPON25</span>
+
+Use discount code in the checkout!
+</p>
+</div>
+<div class="flash-deal">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between">
+      <h1 class="mb-0">Flash Deal</h1>
+      <div class="d-flex align-items-center">
+        <span class="fw-medium mx-3">ends in</span>
+        <span class="mx-3" id="countdown"></span>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="carouselExample3" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExample3" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExample3" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExample3" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    
+    <div class="carousel-item active">
+      <div class="container">
+        <div class="row row-cols-5 g-4">
+          <div class="col">
+            <div class="card ">
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">Title 1</h5>
+                <p class="card-text">Content 1</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card ">
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-14-2-300x300.jpg" class="h-100" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">Title 2</h5>
+                <p class="card-text">Content 2</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card ">
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/automotive-11-300x300.jpg" class="h-100" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">Title 3</h5>
+                <p class="card-text">Content 3</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card ">
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/furniture-6-300x300.jpg" class="h-100" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">Title 4</h5>
+                <p class="card-text">Content 4</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card ">
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/fashion-10-1-300x300.jpg" class="h-100" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">Title 5</h5>
+                <p class="card-text">Content 5</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+      <div class="container">
+        <div class="row row-cols-5 g-4">
+          
+          <div class="col">
+            <div class="card" >
+  <img class="hhhhh" src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" alt="Card image cap">
+  <div class="card-body">
+    <h5 class="card-title">Card title</h5>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    <a href="#" class="btn btn-primary">Go somewhere</a>
+  </div>
+</div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample3" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselExample3" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+
+</div>
+
+
+<div class="classs">
+  <div class="container">
+    <div class="row">
+      <h1>New Arrivals</h1>
+      <ul class="text-style d-flex justify-content-end align-items-end">
+        <li><a href="#">Electronics</a></li>
+        <li><a href="#">Baby Tools</a></li>
+        <li><a href="#">Food</a></li>
+        <li class="link-underline"><a href="#">See All Products</a></li>
+      </ul>
+      <div class="col-3">
+        <div class="card cardd h-100 text-white" style="border-radius:16px; overflow:hidden;">
+          <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.gJpIPjTuaWu8oFuiDvGVBwHaHB%3Fpid%3DApi&f=1&ipt=a9f76db3d5ff5eeb93a1e7cb571f3809f0ec1bee50dbc2e9c0ef0556562e17b6&ipo=images" 
+            class="card-img" alt="Summer Beach Essentials">
+          <div class="card-img-overlay over d-flex flex-column justify-content-end align-items-center">
+            <h5 class="card-title fw-bold fs-2 text-center" style="font-family:sans-serif;">SALE 10% OFF</h5>
+            <p class="text-center mb-0">Summer Beach Essentials</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="card cardd h-100 text-white" style="border-radius:16px; overflow:hidden;">
+          <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthf.bing.com%2Fth%2Fid%2FOIP.3lmy8g2U26AUkramSCxUhwHaHa%3Fcb%3Dthfc1%26pid%3DApi&f=1&ipt=6845b828ccf6c548f2c047471d0dc47c8b854f4b694dba32de3b77e5e49259ef&ipo=images" 
+            class="card-img" alt="Premium Tires for All Seasons">
+          <div class="card-img-overlay over d-flex flex-column justify-content-end align-items-center">
+            <h5 class="card-title fw-bold fs-2 text-center" style="font-family:sans-serif;">SALE 10% OFF</h5>
+            <p class="text-center mb-0">Premium Tires for All Seasons</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-3">
+        <div class="card cardd h-100 text-white" style="border-radius:16px; overflow:hidden;">
+          <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.gJpIPjTuaWu8oFuiDvGVBwHaHB%3Fpid%3DApi&f=1&ipt=a9f76db3d5ff5eeb93a1e7cb571f3809f0ec1bee50dbc2e9c0ef0556562e17b6&ipo=images" 
+            class="card-img" alt="Outdoor Gear Sale">
+          <div class="card-img-overlay over d-flex flex-column justify-content-end align-items-center">
+            <h5 class="card-title fw-bold fs-2 text-center" style="font-family:sans-serif;">SALE 10% OFF</h5>
+            <p class="text-center mb-0">Outdoor Gear Sale</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<h2 class="fw-bold my-4">New arrivals</h2>
+<ul class="text-style d-flex justify-content-end align-items-end">
+        <li><a href="#">Electronics</a></li>
+        <li><a href="#">Baby Tools</a></li>
+        <li><a href="#">Food</a></li>
+        <li class="link-underline"><a href="#">See All Products</a></li>
+      </ul>
+<div class="row g-3">
+  <div class="col-4">
+    <div class="card p-3 h-100">
+      <div>
+        <span class="badge bg-danger">HOT</span>
+      </div>
+      <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.gJpIPjTuaWu8oFuiDvGVBwHaHB%3Fpid%3DApi&f=1&ipt=a9f76db3d5ff5eeb93a1e7cb571f3809f0ec1bee50dbc2e9c0ef0556562e17b6&ipo=images" style="width:110px;" alt="Nike Air Max">
+      <div>
+        <a href="#">Nike Air Max Unisex SYSTM Men Sneaker Shoes</a>
+        <div class="fw-bold mt-2">$148</div>
+        <div>
+          <span style="color:#FFC107;">&#9733;&#9733;&#9733;&#9733;&#189;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-4">
+    <div class="card p-3 h-100">
+      <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthf.bing.com%2Fth%2Fid%2FOIP.3lmy8g2U26AUkramSCxUhwHaHa%3Fcb%3Dthfc1%26pid%3DApi&f=1&ipt=6845b828ccf6c548f2c047471d0dc47c8b854f4b694dba32de3b77e5e49259ef&ipo=images" style="width:90px;" alt="UV Protected Sunglasses">
+      <div>
+        <a href="#">100% UV Protected Sunglasses For Men</a>
+        <div class="fw-bold mt-2">$123</div>
+        <div>
+          <span style="color:#FFC107;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-4">
+    <div class="card p-3 h-100">
+      <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthvnext.bing.com%2Fth%2Fid%2FOIP.-Jkb-svxI6CY7Yj2xJ2ADQHaGT%3Fcb%3Ducfimgc2%26pid%3DApi&f=1&ipt=6726dced35b2cd20a1315aa452aebe074b7c29b1002c7f083d69ef274836fd5d&ipo=images" style="width:85px;" alt="Denim Mini Skirt">
+      <div>
+        <a href="#">LV Women Leather Accent Denim Mini Skirt</a>
+        <div class="fw-bold mt-2">$1,390</div>
+        <div>
+          <span style="color:#FFC107;">&#9733;&#9733;&#9733;&#9733;&#189;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+   <div class="col-4">
+    <div class="card p-3 h-100">
+      <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthvnext.bing.com%2Fth%2Fid%2FOIP.-Jkb-svxI6CY7Yj2xJ2ADQHaGT%3Fcb%3Ducfimgc2%26pid%3DApi&f=1&ipt=6726dced35b2cd20a1315aa452aebe074b7c29b1002c7f083d69ef274836fd5d&ipo=images" style="width:85px;" alt="Denim Mini Skirt">
+      <div>
+        <a href="#">LV Women Leather Accent Denim Mini Skirt</a>
+        <div class="fw-bold mt-2">$1,390</div>
+        <div>
+          <span style="color:#FFC107;">&#9733;&#9733;&#9733;&#9733;&#189;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+   <div class="col-4">
+    <div class="card p-3 h-100">
+      <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthvnext.bing.com%2Fth%2Fid%2FOIP.-Jkb-svxI6CY7Yj2xJ2ADQHaGT%3Fcb%3Ducfimgc2%26pid%3DApi&f=1&ipt=6726dced35b2cd20a1315aa452aebe074b7c29b1002c7f083d69ef274836fd5d&ipo=images" style="width:85px;" alt="Denim Mini Skirt">
+      <div>
+        <a href="#">LV Women Leather Accent Denim Mini Skirt</a>
+        <div class="fw-bold mt-2">$1,390</div>
+        <div>
+          <span style="color:#FFC107;">&#9733;&#9733;&#9733;&#9733;&#189;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+   <div class="col-4">
+    <div class="card p-3 h-100">
+      <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthvnext.bing.com%2Fth%2Fid%2FOIP.-Jkb-svxI6CY7Yj2xJ2ADQHaGT%3Fcb%3Ducfimgc2%26pid%3DApi&f=1&ipt=6726dced35b2cd20a1315aa452aebe074b7c29b1002c7f083d69ef274836fd5d&ipo=images" style="width:85px;" alt="Denim Mini Skirt">
+      <div>
+        <a href="#">LV Women Leather Accent Denim Mini Skirt</a>
+        <div class="fw-bold mt-2">$1,390</div>
+        <div>
+          <span style="color:#FFC107;">&#9733;&#9733;&#9733;&#9733;&#189;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="big-section">
+  <div id="myCarousel" class="carousel slide" data-bs-ride="carousel">
+  <ol class="carousel-indicators">
+    <li data-bs-target="#myCarousel" data-bs-slide-to="0" class="active"></li>
+    <li data-bs-target="#myCarousel" data-bs-slide-to="1"></li>
+    <li data-bs-target="#myCarousel" data-bs-slide-to="2"></li>
+  </ol>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img
+        src="https://demothemesky-be87.kxcdn.com/merto/wp-content/uploads/2024/05/fashion-16-700x700.jpg"
+        class="d-block w-100"
+        alt="Slide 1"
+      />
+      <div class="container">
+        <div class="carousel-caption text-left">
+          <h1>Example headline.</h1>
+          <p>
+            Cras justo odio, dapibus ac facilisis in, egestas eget quam. Donec id
+            elit non mi porta gravida at eget metus. Nullam id dolor id nibh
+            ultricies vehicula ut id elit.
+          </p>
+          <p>
+            <a class="btn btn-lg btn-primary" href="#" role="button"
+              >Sign up today</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img
+        src="https://demothemesky-be87.kxcdn.com/merto/wp-content/uploads/2024/05/fashion-16-700x700.jpg"
+        class="d-block w-100"
+        alt="Slide 2"
+      />
+      <div class="container">
+        <div class="carousel-caption">
+          <h1>Another example headline.</h1>
+          <p>
+            Cras justo odio, dapibus ac facilisis in, egestas eget quam. Donec id
+            elit non mi porta gravida at eget metus. Nullam id dolor id nibh
+            ultricies vehicula ut id elit.
+          </p>
+          <p>
+            <a class="btn btn-lg btn-primary" href="#" role="button">Learn more</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img
+        src="https://demothemesky-be87.kxcdn.com/merto/wp-content/uploads/2024/05/fashion-16-700x700.jpg"
+        class="d-block w-100"
+        alt="Slide 3"
+      />
+      <div class="container">
+        <div class="carousel-caption text-right">
+          <h1>One more for good measure.</h1>
+          <p>
+            Cras justo odio, dapibus ac facilisis in, egestas eget quam. Donec id
+            elit non mi porta gravida at eget metus. Nullam id dolor id nibh
+            ultricies vehicula ut id elit.
+          </p>
+          <p>
+            <a class="btn btn-lg btn-primary" href="#" role="button"
+              >Browse gallery</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button
+    class="carousel-control-prev"
+    type="button"
+    data-bs-target="#myCarousel"
+    data-bs-slide="prev"
+  >
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next"
+    type="button"
+    data-bs-target="#myCarousel"
+    data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+</div>
+<div class="best-selling-sect">
+  <div class="container">
+    <div class="row">
+      <h2 class="text-start">best selling</h2>
+      <p class="text-end text-decoration-underline">see all products</p>
+    </div>
+  </div>
+
+  <div id="carouselExample4" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExample4" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselExample4" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselExample4" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+
+    <div class="carousel-inner">
+      
+      <div class="carousel-item active">
+        <div class="row row-cols-4 ">
+          <div class="col">
+            <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+          <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+         
+          <div class="col">
+           <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+  
+      <div class="carousel-item">
+        <div class="row">
+          <div class="col">
+           <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+             <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/furniture-6-300x300.jpg" class="h-100" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+         
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample4" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample4" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>
+<div class="best-selling-sect">
+  <div class="container">
+    <div class="row">
+      <h2 class="text-start">best selling</h2>
+      <p class="text-end text-decoration-underline">see all products</p>
+    </div>
+  </div>
+
+  <div id="carouselExample5" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExample5" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselExample5" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselExample5" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+
+    <div class="carousel-inner">
+      
+      <div class="carousel-item active">
+        <div class="row row-cols-3 ">
+          <div class="col">
+            <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100 card-img" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100 card-img" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+          <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100 card-img" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+         
+         
+        </div>
+      </div>
+
+      
+  
+      <div class="carousel-item">
+        <div class="row row-cols-3">
+          <div class="col">
+           <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100 card-img" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100 card-img" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+             <div class="card position-relative">
+              <div class="position-absolute end-0 d-flex flex-column gap-2 p-2">
+                <button class="btn btn-light shadow-sm"><i class="fa-regular fa-heart"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-right-left"></i></button>
+                <button class="btn btn-light shadow-sm"><i class="fa-solid fa-cart-plus"></i></button>
+              </div>
+              <img src="https://merto-be87.kxcdn.com/merto/wp-content/uploads/2024/05/electronic-30-6-300x300.jpg" class="h-100 card-img" alt="Product">
+              <div class="card-body text-center">
+                <span class="badge bg-danger mt-2">-17%</span>
+                <a href="#" class="card-link fw-semibold text-decoration-underline">High-Performance Carbon Fiber Wheels</a>
+                <div>
+                  <span class="fs-4 fw-bold">$499</span>
+                  <span class="text-muted text-decoration-line-through ms-2">$599</span>
+                </div>
+              </div>
+            </div>
+          </div>
+       
+         
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample5" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample5" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>
+  
+<div class="big-whut-space"><div class=" m-auto p-5 bgl"> <div class="row justify-content-center">
+  <h1   class="text-center">looking for something</h1>
+    <div class="col-md-6">
+      <div class="search-container">
+        <input type="text" class="form-control search-input mt-3" placeholder="Search...">
+        
+      </div>
+   <ul class="text-style">
+  <li><a href="#">smartphones</a></li>
+  <li><a href="#">laptops</a></li>
+  <li><a href="#">tablets</a></li>
+  <li><a href="#">smartwatches</a></li>
+  <li><a href="#">camera</a></li>
+  <li><a href="#">gaming consoles</a></li>
+  <li><a href="#">accessories</a></li>
+</ul>
+
+    </div>
+  </div></div></div>
+ <footer class="modern-footer pt-5">
+        <div class="container footer-content">
+            <div class="row g-4 mb-5">
+                
+                <div class="col-lg-4 col-md-6">
+                    <a href="#" class="footer-logo d-block mb-4">
+                        YourBrand<span class="text-primary">.</span>
+                    </a>
+                    <p class="text-muted mb-4">Empowering businesses with innovative digital solutions. We create
+                        meaningful experiences that drive success.</p>
+                    <ul class="contact-info mb-4">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Business Avenue, Suite 100<br>New York, NY 10001</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>contact@yourbrand.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                
+                <div class="col-lg-4 col-md-6">
+                    <h3 class="footer-title text-white">Quick Links</h3>
+                    <ul class="quick-links">
+                        <li><a href="#">Our Services</a></li>
+                        <li><a href="#">About Company</a></li>
+                        <li><a href="#">Latest Projects</a></li>
+                        <li><a href="#">Recent News</a></li>
+                        <li><a href="#">Customer Support</a></li>
+                        <li><a href="#">Contact Details</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                
+                <div class="col-lg-4 col-md-12">
+                    <h3 class="footer-title">Stay Connected</h3>
+                    <p class="text-muted mb-4">Subscribe to our newsletter and stay updated with the latest news and
+                        insights.</p>
+                    <form class="mb-4">
+                        <div class="mb-3">
+                            <input type="email" class="form-control newsletter-input" placeholder="Your email address">
+                        </div>
+                        <button type="submit" class="btn btn-subscribe text-white w-100">Subscribe Now</button>
+                    </form>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row py-4">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p>&copy; 2024 YourBrand. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p>Made with <i class="fas fa-heart text-danger"></i> by <a href="#">YourBrand</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+  
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvas" aria-labelledby="offcanvasLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="offcanvasLabel">Shop by Category</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div>Category list and menu items here...</div>
+      <div class="dropdown mt-3">
+        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">Dropdown</button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">Action</a></li>
+          <li><a class="dropdown-item" href="#">Another action</a></li>
+          <li><a class="dropdown-item" href="#">Something else here</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+      
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>

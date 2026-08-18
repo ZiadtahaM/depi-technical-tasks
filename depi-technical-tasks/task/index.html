@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css ">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Web Page</title>
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <div class="logo">AXIT</div> <!-- Assuming you'll add a logo here -->
+        <ul class="nav-links">
+            <li><a href="#">Features</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Reviews</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="clearfix"></div> <!-- To clear the float from nav-links -->
+    </nav>
+</header>
+
+<main>
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">AXIT</h1>
+            <h2 class="hero-subtitle">MODERN AXURE TEMPLATE FOR BEAUTIFUL PROTOTYPES</h2>
+            <p class="hero-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi, voluptatum?</p>
+            <button class="btn-download">Download</button>
+        </div>
+        <div class="hero-form-container">
+            <h3 class="form-title">Try Your <span class="free-text">FREE</span> Trial Today</h3>
+            <form action="/submit" class="hero-form">
+                <input type="text" name="name" placeholder="Name">
+                <input type="email" name="email" placeholder="Email">
+                <input type="tel" name="phone" placeholder="Phone">
+                <input type="password" name="password" placeholder="Password">
+                <button type="submit" class="btn-submit">Get Started</button>
+            </form>
+        </div>
+        <div class="clearfix"></div> <!-- To clear the floats within hero-section -->
+    </section>
+<!-- It's good practice to wrap sibling columns in a parent container -->
+<div class="social-container">
+
+    <!-- Left Column -->
+    <div class="social-text-box">
+        <h3>Social Media</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi, maiores.</p>
+    </div>
+
+    <!-- Right Column -->
+    <div class="social-icons-box">
+        <ul class="social-icons-list">
+            <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-google-plus-g"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-pinterest"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+        </ul>
+    </div>
+
+    <!-- Add a clearfix to the parent if you use floats in other sections -->
+    <div class="clearfix"></div>
+</div>
+
+<div class="floatleft displayilineblock" style=" vertical-align: top;"> 
+    <ul class="tabs">
+  <li>
+    <input id="tab1" type="radio" name="tabs" checked />
+    <label for="tab1">Description</label>
+    <div id="tab-panel1" class="tab-panel">
+      <p>This is the content for the description panel.</p>
+    </div>
+  </li>
+  <li>
+    <input id="tab2" type="radio" name="tabs" />
+    <label for="tab2">Specifications</label>
+    <div id="tab-panel2" class="tab-panel">
+      <p>Specifications content can go here.</p>
+    </div>
+  </li>  
+  <li>
+    <input id="tab3" type="radio" name="tabs" />
+    <label for="tab3">Reviews</label>
+    <div id="tab-panel3" class="tab-panel">
+      <p>Here we can display some reviews from our customers.</p>
+    </div>
+  </li>     
+</ul> </div>
+
+</main>
+
+<footer>
+    <!-- Footer content like social icons and copyright -->
+</footer>
+
+</body>
+</html>

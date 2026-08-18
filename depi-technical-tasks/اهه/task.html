@@ -1,0 +1,35 @@
+ <form action="/submit" method="post">
+<label for="name" >firstname</label>
+    <input type="text" pattern="[AZa-z]{3,10}" name="fname" maxlength="10" minlength="3" required/>
+
+    <label for="phone">phone</label>
+    <input type="tel"   pattern="01[015][0-9]{8}" name="phone"  maxlength="10" minlength="10" />
+    <label for="email">email</label>
+    <input type="text" name="email"pattern="" maxlength="50" minlength="10" />
+<label for="password">pasword</label>
+   <input type="password" name="password" maxlength="255" minlength="10" id="password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}"/>
+   
+
+    <label for="car">اختر سيارتك:</label><br><br>
+    <select id="car" name="car" required>
+      <option value="">اختر...</option>
+      <option value="Toyota">تويوتا</option>
+      <option value="Honda">هوندا</option>
+      <option value="Ford">فورد</option>
+      <option value="BMW">بي إم دبليو</option>
+      <option value="Mercedes">مرسيدس</option>
+    </select><br><br>
+      <label for="priceRange">حدد السعر (50 - 250):</label><br><br>
+    <input type="range"
+           id="priceRange"
+           name="priceRange"
+           min="50"
+           max="250"
+           value="200"
+           oninput="rangeValue.innerText = this.value"
+           required><br><br>
+    <p>cost: <span id="rangeValue">200</span></p>
+
+       <input type="submit" value="send" />
+
+   </form>

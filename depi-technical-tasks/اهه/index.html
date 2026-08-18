@@ -1,0 +1,89 @@
+   <!-- <!DOCTYPE html>
+   <html lang="en">
+   <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   </head>
+   <header id="#home"><h1>fucccccccccther</h1></header>
+   <h1  <a href="#home">logo</a></h1>
+   <nav>
+    <ul>
+        <li><a href="">home</a></li>
+        <li><a href="">about</a></li>
+        <li><a href="">contact</a></li>
+    </ul>
+   </nav>
+   //single pluge
+   <article>article</article>
+   <body>
+    <div><h1>hello world</h1>
+    
+    
+    <img src="https://www.wikihow.com/images/thumb/4/41/Get-the-URL-for-Pictures-Draft-Step-1.jpg/v4-460px-Get-the-URL-for-Pictures-Draft-Step-1.jpg" alt="">
+    <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae, voluptatum.
+    </p>
+<h1>hello world</h1>
+      <form action="/submit" method="post">
+    <label for="fname">الاسم الأول:</label><br><br>
+    <input type="text" id="fname" name="fname" placeholder="أدخل اسمك الأول"><br><br>
+    <input type="submit" value="إرسال">
+  </form>
+
+    
+    <img src="https://www.wikihow.com/images/thumb/4/41/Get-the-URL-for-Pictures-Draft-Step-1.jpg/v4-460px-Get-the-URL-for-Pictures-Draft-Step-1.jpg" alt="">
+    <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae, voluptatum.
+    </p></div>
+  <main>  <section>
+        <h1>hello world</h1>
+    </section></main>
+   </body>
+   <footer>
+    <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae, voluptatum.
+    </p>
+    <style>
+        footer{
+            background-color: black;
+        }
+    </style>    
+   </footer>
+   </html> -->
+   <form action="/submit" method="post">
+<label for="name" >firstname</label>
+    <input type="text" pattern="[AZa-z]{3,10}" name="fname" maxlength="10" minlength="3" required/>
+
+    <label for="phone">phone</label>
+    <input type="tel"   pattern="01[015][0-9]{8}" name="phone"  maxlength="10" minlength="10" />
+    <label for="email">email</label>
+    <input type="text" name="email"pattern="" maxlength="50" minlength="10" />
+<label for="password">pasword</label>
+   <input type="password" name="password" maxlength="255" minlength="10" id="password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}"/>
+   
+
+    <label for="car">اختر سيارتك:</label><br><br>
+    <select id="car" name="car" required>
+      <option value="">اختر...</option>
+      <option value="Toyota">تويوتا</option>
+      <option value="Honda">هوندا</option>
+      <option value="Ford">فورد</option>
+      <option value="BMW">بي إم دبليو</option>
+      <option value="Mercedes">مرسيدس</option>
+    </select><br><br>
+      <label for="priceRange">حدد السعر (50 - 250):</label><br><br>
+    <input type="range"
+           id="priceRange"
+           name="priceRange"
+           min="50"
+           max="250"
+           value="200"
+           oninput="rangeValue.innerText = this.value"
+           required><br><br>
+    <p>cost: <span id="rangeValue">200</span></p>
+
+       <input type="submit" value="send" />
+
+   </form>
